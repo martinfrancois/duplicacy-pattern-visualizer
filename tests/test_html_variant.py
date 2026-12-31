@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "duplicacy_pattern_visualizer_html.py"
 EXAMPLE = ROOT / "examples" / "input.txt"
@@ -39,3 +41,8 @@ def test_html_variant_keeps_included_and_drops_excluded_entries(tmp_path):
     lines = (tmp_path / "output.txt").read_text().splitlines()
     assert lines == INCLUDED
     assert not set(lines) & set(EXCLUDED)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="the page's tests need Node.js")
+def test_html_page_builds_the_tree():
+    subprocess.run(["node", "--test", str(ROOT / "tests" / "tree.test.cjs")], check=True, timeout=30)
