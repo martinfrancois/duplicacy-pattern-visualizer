@@ -22,7 +22,7 @@ A pull request that closes an issue its author doesn't hold, or one that another
 
 ## Run the checks
 
-CI runs the tests with Python 3.12. They run the HTML variant on `examples/input.txt` and check which paths end up in `output.txt`:
+CI runs the tests with Python 3.12. They run the HTML variant on `examples/input.txt` and check which paths end up in `output.txt`. If [Node.js](https://nodejs.org/) is installed, as it is in CI, they also check the folder tree that `index.html` builds:
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
