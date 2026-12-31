@@ -35,20 +35,20 @@
         async function fetchFilePaths() {
             const response = await fetch('output.txt');
             const text = await response.text();
-            return text.split('\n').filter(line => line.trim() !== '');
+            return text.split(/\r?\n/).filter(line => line.trim() !== '');
         }
 
         function createTree(paths) {
-            const root = {};
+            const root = Object.create(null);
 
             paths.forEach(path => {
-                const parts = path.split('/');
+                const isDirectory = path.endsWith('/');
+                const parts = path.split('/').filter(Boolean);
                 let current = root;
 
                 parts.forEach((part, index) => {
-                    if (!current[part]) {
-                        current[part] = (index === parts.length - 1) ? null : {};
-                    }
+                    const isFile = !isDirectory && index === parts.length - 1;
+                    current[part] ??= isFile ? null : Object.create(null);
                     current = current[part];
                 });
             });
