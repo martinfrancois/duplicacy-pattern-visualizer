@@ -7,7 +7,7 @@ pattern = re.compile(r'.*is included.*')
 extract_pattern = re.compile(r'PATTERN_INCLUDE\s+(.+?)\s+is included')
 
 # Read the input file and filter lines
-with open('input.txt', 'r') as file:
+with open('input.txt', 'r', encoding='utf-8') as file:
     lines = file.readlines()
 
 # Store the extracted parts in a list
@@ -23,6 +23,6 @@ for line in lines:
 extracted_lines.sort()
 
 # Write the sorted lines to the output file
-with open('output.txt', 'w') as file:
+with open('output.txt', 'w', encoding='utf-8') as file:
     for extracted_line in extracted_lines:
         file.write(extracted_line + '\n')

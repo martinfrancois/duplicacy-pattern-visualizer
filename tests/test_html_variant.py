@@ -1,3 +1,4 @@
+import os
 import shutil
 import subprocess
 import sys
@@ -38,9 +39,20 @@ def test_html_variant_keeps_included_and_drops_excluded_entries(tmp_path):
 
     subprocess.run([sys.executable, str(SCRIPT)], cwd=tmp_path, check=True)
 
-    lines = (tmp_path / "output.txt").read_text().splitlines()
+    lines = (tmp_path / "output.txt").read_text(encoding="utf-8").splitlines()
     assert lines == INCLUDED
     assert not set(lines) & set(EXCLUDED)
+
+
+def test_html_variant_preserves_utf8_paths_in_c_locale(tmp_path):
+    path = "data/caf\u00e9/\u6587\u6863\u5939/r\u00e9sum\u00e9.txt"
+    log = f"2024-05-01 10:00:00.108 DEBUG PATTERN_INCLUDE {path} is included\n"
+    (tmp_path / "input.txt").write_text(log, encoding="utf-8")
+
+    env = dict(os.environ, LC_ALL="C", PYTHONUTF8="0", PYTHONCOERCECLOCALE="0")
+    subprocess.run([sys.executable, str(SCRIPT)], cwd=tmp_path, env=env, check=True)
+
+    assert (tmp_path / "output.txt").read_text(encoding="utf-8") == path + "\n"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="the page's tests need Node.js")
