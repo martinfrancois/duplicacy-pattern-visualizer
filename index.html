@@ -34,6 +34,7 @@
     <script>
         async function fetchFilePaths() {
             const response = await fetch('output.txt');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const text = await response.text();
             return text.split(/\r?\n/).filter(line => line.trim() !== '');
         }
@@ -84,9 +85,16 @@
         }
 
         async function init() {
-            const paths = await fetchFilePaths();
-            const tree = createTree(paths);
             const fileExplorer = document.getElementById('file-explorer');
+            let paths;
+            try {
+                paths = await fetchFilePaths();
+            } catch (error) {
+                fileExplorer.textContent = `Could not load output.txt (${error.message}). `
+                    + 'Generate it with duplicacy_pattern_visualizer_html.py and open this page through an HTTP server.';
+                return;
+            }
+            const tree = createTree(paths);
             renderTree(tree, fileExplorer);
         }
 

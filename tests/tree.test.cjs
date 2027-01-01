@@ -19,7 +19,7 @@ async function render(text) {
             },
         }),
     };
-    const fetch = async () => ({ text: async () => text });
+    const fetch = async () => ({ ok: true, text: async () => text });
     await vm.runInNewContext(script, { document, fetch });
     return entries.sort();
 }
@@ -35,3 +35,17 @@ test('CRLF and inherited property names are ordinary paths', async () => {
         ['file', 'toString'], ['file', 'valueOf'], ['folder', 'constructor'],
     ]);
 });
+
+for (const [failure, fetch] of [
+    ['HTTP 404', async () => ({ ok: false, status: 404, text: async () => '</html>' })],
+    ['network failure', async () => { throw new TypeError('Failed to fetch'); }],
+]) {
+    test(`shows recovery instructions instead of a tree on ${failure}`, async () => {
+        const explorer = { textContent: '' };
+        const document = { getElementById: () => explorer };
+        await vm.runInNewContext(script, { document, fetch });
+        assert.match(explorer.textContent, /output\.txt/);
+        assert.match(explorer.textContent, /HTTP server/);
+        if (failure === 'HTTP 404') assert.match(explorer.textContent, /404/);
+    });
+}
