@@ -8,7 +8,7 @@ def process_input_file(input_path, output_path):
     pattern = re.compile(r'.*is included.*')
     extract_pattern = re.compile(r'PATTERN_INCLUDE\s+(.+?)\s+is included')
 
-    with open(input_path, 'r') as file:
+    with open(input_path, 'r', encoding='utf-8') as file:
         lines = file.readlines()
 
     extracted_lines = []
@@ -20,7 +20,7 @@ def process_input_file(input_path, output_path):
 
     extracted_lines.sort()
 
-    with open(output_path, 'w') as file:
+    with open(output_path, 'w', encoding='utf-8') as file:
         for line in extracted_lines:
             file.write(line + '\n')
 

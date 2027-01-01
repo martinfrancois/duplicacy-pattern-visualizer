@@ -13,7 +13,7 @@
 
 1. Run a Duplicacy task with the following options: `Options: [-log -d backup -storage <storage-name> -threads 1 -enum-only -stats]`\
    *(Replace `<storage-name>` with the name of your storage)*
-2. Save the log in this folder as `input.txt`
+2. Save the log in this folder as `input.txt` using UTF-8
 3. ```bash
    python3 duplicacy_pattern_visualizer_html.py
    ```
@@ -57,7 +57,7 @@ still need a graphical session.
 
 1. Run a Duplicacy task with the following options: `Options: [-log -d backup -storage <storage-name> -threads 1 -enum-only -stats]`\
    *(Replace `<storage-name>` with the name of your storage)*
-2. Save the log as a `.txt` file
+2. Save the log as a UTF-8 `.txt` file
 3. ```bash
    python3 duplicacy_pattern_visualizer_ui.py
    ```
