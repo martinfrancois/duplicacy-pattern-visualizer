@@ -18,7 +18,7 @@
    python3 duplicacy_pattern_visualizer_html.py
    ```
 4. Serve this folder over HTTP\
-   *(Browsers don't let a page opened from disk load `output.txt`, so opening `index.html` directly shows an empty page)*
+   *(Browsers don't let a page opened from disk load `output.txt`, so opening `index.html` directly only shows an error message)*
    ```bash
    python3 -m http.server 8000
    ```
